@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX | The Future of Finance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Outfit:wght@200;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,fill,GRAD@24,400,0,0" />
+    
+    <style>
+        :root {
+            --primary: #00ffaa;
+            --secondary: #6e00ff;
+            --bg: #020205;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #ffffff;
+            --glow: 0 0 25px rgba(0, 255, 170, 0.4);
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            cursor: none; /* Custom cursor implementation */
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- CUSTOM CURSOR --- */
+        #cursor {
+            width: 20px; height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.1s ease;
+        }
+
+        /* --- HYPER-MODERN BG --- */
+        .mesh-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(at 0% 0%, rgba(110, 0, 255, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(0, 255, 170, 0.1) 0px, transparent 50%);
+            z-index: -1;
+        }
+
+        .grid-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), black, transparent 80%);
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        /* --- NAV --- */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 25px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; transition: 0.5s;
+        }
+
+        nav.scrolled {
+            background: rgba(2, 2, 5, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 15px 5%;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem; font-weight: 700;
+            letter-spacing: -2px;
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        .logo span { color: var(--primary); text-shadow: var(--glow); }
+
+        /* --- HERO --- */
+        .hero {
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            perspective: 1000px;
+        }
+
+        .hero-content {
+            text-align: center; transform-style: preserve-3d;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3rem, 10vw, 7rem);
+            line-height: 0.9; margin-bottom: 20px;
+            background: linear-gradient(to bottom, #fff, #444);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .badge {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 8px 20px; border-radius: 100px;
+            font-size: 0.8rem; letter-spacing: 2px;
+            color: var(--primary); margin-bottom: 20px;
+            display: inline-block;
+            backdrop-filter: blur(5px);
+        }
+
+        /* --- BENTO GRID FEATURES --- */
+        .bento {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: 250px;
+            gap: 20px; padding: 0 5%;
+        }
+
+        .bento-item {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.5s;
+        }
+
+        .bento-item:hover {
+            border-color: var(--primary);
+            background: rgba(0, 255, 170, 0.02);
+            transform: scale(1.02);
+        }
+
+        .bento-item.tall { grid-row: span 2; }
+        .bento-item.wide { grid-column: span 2; }
+
+        /* --- NEON PAYMENT CARD --- */
+        .payment-card {
+            max-width: 500px; margin: 100px auto;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+            border: 1px solid var(--border);
+            border-radius: 40px; padding: 40px;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .payment-card::before {
+            content: ''; position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            z-index: -1; border-radius: 42px; opacity: 0.3;
+        }
+
+        .method-pill-group {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .method-pill {
+            padding: 15px; border-radius: 15px; border: 1px solid var(--border);
+            text-align: center; font-weight: 600; font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .method-pill.active {
+            background: var(--primary); color: #000;
+            box-shadow: var(--glow); border-color: var(--primary);
+        }
+
+        input {
+            width: 100%; background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border); padding: 18px;
+            border-radius: 15px; color: white; font-size: 1rem;
+            margin-bottom: 15px; transition: 0.3s;
+        }
+
+        input:focus {
+            outline: none; border-color: var(--primary);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .pay-btn {
+            width: 100%; padding: 20px; border-radius: 15px;
+            background: var(--text); color: #000;
+            font-weight: 800; text-transform: uppercase;
+            border: none; margin-top: 10px; transition: 0.3s;
+        }
+
+        .pay-btn:hover {
+            background: var(--primary); transform: translateY(-5px);
+            box-shadow: var(--glow);
+        }
+
+        /* --- SUCCESS MODAL --- */
+        .modal {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.9);
+            display: none; place-items: center; z-index: 2000;
+        }
+
+        .modal-box {
+            background: var(--bg); border: 1px solid var(--primary);
+            padding: 50px; border-radius: 30px; text-align: center;
+            box-shadow: var(--glow);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 100px 5% 50px;
+            display: flex; justify-content: space-between;
+            opacity: 0.6; font-size: 0.8rem;
+        }
+
+        /* --- ANIMATIONS --- */
+        .scroll-reveal {
+            opacity: 0; transform: translateY(50px);
+            transition: 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .scroll-reveal.active {
+            opacity: 1; transform: translateY(0);
+        }
+
+        @media (max-width: 900px) {
+            .bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
+            .bento-item.wide { grid-column: auto; }
+            .hero h1 { font-size: 4rem; }
+            #cursor { display: none; }
+            * { cursor: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+    <div class="mesh-bg"></div>
+    <div class="grid-overlay"></div>
+
+    <nav id="navbar">
+        <div class="logo"><span>▲</span> APEX</div>
+        <div style="display: flex; gap: 30px; align-items: center;">
+            <a href="#payment" class="badge" style="margin:0; text-decoration:none;">LAUNCH TERMINAL</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge">V3.0 QUANTUM ENCRYPTION</div>
+            <h1 class="scroll-reveal">Beyond<br>Banking.</h1>
+            <p class="scroll-reveal" style="color: #888; max-width: 500px; margin: 0 auto 30px;">
+                The most modified, aggressive, and high-performance payment gateway ever built.
+            </p>
+            <div class="scroll-reveal">
+                <a href="#payment" class="pay-btn" style="padding: 15px 40px; text-decoration:none;">Start Now</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="bento">
+        <div class="bento-item tall scroll-reveal">
+            <span class="material-symbols-outlined" style="font-size: 4rem; color: var(--primary);">bolt</span>
+            <h2 style="margin-top: 20px;">0.1ms Speed</h2>
+            <p style="color: #666; margin-top: 10px;">Our proprietary "Shadow Network" ensures your payment reaches the destination before you blink.</p>
+        </div>
+        <div class="bento-item wide scroll-reveal">
+            <h2 style="margin-bottom: 20px;">Global Liquidity Layer</h2>
+            <p style="color: #666;">Convert bKash to USD or Nagad to Crypto instantly. The boundaries of traditional finance no longer apply here.</p>
+            <div style="margin-top: 40px; display: flex; gap: 20px;">
+                <div class="badge">REAL-TIME</div>
+                <div class="badge">DECENTRALIZED</div>
+            </div>
+        </div>
+        <div class="bento-item scroll-reveal">
+            <h3>Neural Security</h3>
+            <p style="color: #666;">AI-driven fraud detection that learns your patterns.</p>
+        </div>
+        <div class="bento-item scroll-reveal">
+            <h3>API First</h3>
+            <p style="color: #666;">Connect any platform with 2 lines of code.</p>
+        </div>
+    </section>
+
+    <section id="payment">
+        <div class="payment-card scroll-reveal">
+            <h2 style="margin-bottom: 30px; text-align: center; font-family: 'Space Grotesk';">Payment Terminal</h2>
+            
+            <div class="method-pill-group">
+                <div class="method-pill active" onclick="setMode('bKash', this)">bKash</div>
+                <div class="method-pill" onclick="setMode('Nagad', this)">Nagad</div>
+                <div class="method-pill" onclick="setMode('Rocket', this)">Rocket</div>
+                <div class="method-pill" onclick="setMode('Card', this)">Mastercard</div>
+            </div>
+
+            <form id="apexForm">
+                <input type="number" id="amt" placeholder="Amount (USD)" required>
+                <input type="text" id="phone" placeholder="Wallet Address / Phone" required>
+                <input type="text" id="hash" placeholder="Transaction Hash / ID" required>
+                <button type="submit" class="pay-btn">Initialize Transfer</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div>© 2026 APEX NEURAL SYSTEMS</div>
+        <div>GITHUB / TWITTER / DISCORD</div>
+    </footer>
+
+    <div class="modal" id="modal">
+        <div class="modal-box">
+            <span class="material-symbols-outlined" style="font-size: 5rem; color: var(--primary);">verified_user</span>
+            <h2 style="margin: 20px 0;">TRANSFER COMPLETED</h2>
+            <p style="color: #666; margin-bottom: 30px;">Hash verified on the Apex Ledger.</p>
+            <button class="pay-btn" onclick="document.getElementById('modal').style.display='none'">Return to Core</button>
+        </div>
+    </div>
+
+    <script>
+        // --- CURSOR TRACKING ---
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            // Update grid highlight
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+            document.documentElement.style.setProperty('--mouse-x', x + '%');
+            document.documentElement.style.setProperty('--mouse-y', y + '%');
+        });
+
+        // --- HOVER EFFECTS ---
+        document.querySelectorAll('a, button, .method-pill').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.style.transform = 'scale(4)');
+            el.addEventListener('mouseleave', () => cursor.style.transform = 'scale(1)');
+        });
+
+        // --- NAV SCROLL ---
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if(window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        // --- SCROLL REVEAL ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+        // --- PAYMENT LOGIC ---
+        function setMode(mode, el) {
+            document.querySelectorAll('.method-pill').forEach(p => p.classList.remove('active'));
+            el.classList.add('active');
+            // Feedback
+            document.getElementById('hash').placeholder = mode + " Reference Code";
+        }
+
+        document.getElementById('apexForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.innerHTML = "ENCRYPTING...";
+            btn.style.background = "#6e00ff";
+            
+            setTimeout(() => {
+                document.getElementById('modal').style.display = 'grid';
+                btn.innerHTML = "Initialize Transfer";
+                btn.style.background = "var(--text)";
+                e.target.reset();
+            }, 2500);
+        });
+
+        // --- 3D HERO TILT ---
+        document.querySelector('.hero').addEventListener('mousemove', (e) => {
+            const h1 = document.querySelector('.hero h1');
+            const x = (window.innerWidth / 2 - e.pageX) / 25;
+            const y = (window.innerHeight / 2 - e.pageY) / 25;
+            h1.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+        });
+    </script>
+</body>
+</html>
